@@ -27,6 +27,8 @@
     --purple-light: #F3E8F9;
     --gold: #B8860B;
     --gold-light: #FFF8E7;
+    --red: #C1121F;
+    --red-light: #FFE8EA;
   }
 
   body {
@@ -75,6 +77,38 @@
     border-bottom: 2px solid var(--blue-light);
   }
 
+  /* Flight cards */
+  .flight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .flight-card {
+    background: var(--white); border-radius: 12px; padding: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border-left: 4px solid var(--blue);
+  }
+  .flight-card .flight-dir { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--gray-600); margin-bottom: 4px; }
+  .flight-card .flight-route { font-weight: 700; font-size: 0.95rem; margin-bottom: 2px; }
+  .flight-card .flight-time { font-size: 1.3rem; font-weight: 700; color: var(--blue); }
+  .flight-card .flight-date { font-size: 0.8rem; color: var(--gray-600); }
+  .flight-card .flight-ref { font-size: 0.75rem; color: var(--gray-400); margin-top: 4px; }
+
+  /* Warning box */
+  .warn-box {
+    background: var(--red-light); border-left: 4px solid var(--red);
+    border-radius: 0 10px 10px 0; padding: 14px 16px; margin-bottom: 16px;
+    font-size: 0.9rem;
+  }
+  .warn-box strong { color: var(--red); }
+
+  /* Transport box */
+  .transport-box {
+    background: var(--blue-light); border-radius: 12px; padding: 16px;
+    margin-bottom: 16px;
+  }
+  .transport-box .tb-title { font-weight: 700; font-size: 0.95rem; color: var(--blue-dark); margin-bottom: 8px; }
+  .transport-box .tb-row { display: flex; justify-content: space-between; font-size: 0.85rem; padding: 4px 0; }
+  .transport-box .tb-row .tb-label { color: var(--gray-600); }
+  .transport-box .tb-row .tb-val { font-weight: 600; color: var(--dark); }
+  .transport-box a { color: var(--blue); }
+
   /* Day cards */
   details.day-card {
     background: var(--white); border-radius: 12px; margin-bottom: 12px;
@@ -120,6 +154,19 @@
   }
   .tag-free { background: var(--green-light); color: var(--green); }
   .tag-price { background: var(--orange-light); color: var(--orange); }
+  .tag-time { background: var(--blue-light); color: var(--blue-dark); }
+
+  /* Timeline */
+  .timeline { border-left: 2px solid var(--blue-light); margin-left: 8px; padding-left: 16px; }
+  .tl-item { margin-bottom: 12px; position: relative; }
+  .tl-item::before {
+    content: ""; position: absolute; left: -21px; top: 6px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--blue); border: 2px solid var(--white);
+  }
+  .tl-time { font-size: 0.8rem; font-weight: 700; color: var(--blue); }
+  .tl-what { font-size: 0.9rem; color: var(--dark); }
+  .tl-what a { color: var(--blue); text-decoration: none; border-bottom: 1px dashed var(--blue); }
 
   /* Activities list */
   .activity-grid { display: grid; gap: 10px; }
@@ -141,7 +188,6 @@
   }
   .price-free { background: var(--green-light); color: var(--green); }
   .price-budget { background: var(--orange-light); color: var(--orange); }
-  .price-splurge { background: var(--purple-light); color: var(--purple); }
 
   /* Adventure section */
   .adventure-section {
@@ -170,9 +216,7 @@
     border-radius: 20px; white-space: nowrap; flex-shrink: 0;
     background: rgba(255,255,255,0.15); color: var(--white);
   }
-  .adventure-item .price-tag.free-tag {
-    background: var(--green); color: var(--white);
-  }
+  .adventure-item .price-tag.free-tag { background: var(--green); color: var(--white); }
 
   /* Food & Drink list */
   .eat-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
@@ -241,15 +285,13 @@
     text-align: center; padding: 32px 16px; font-size: 0.8rem; color: var(--gray-400);
   }
 
-  /* External link icon */
-  .ext::after {
-    content: " \2197"; font-size: 0.75em; opacity: 0.5;
-  }
+  .ext::after { content: " \2197"; font-size: 0.75em; opacity: 0.5; }
 
   @media (max-width: 480px) {
     .hero h1 { font-size: 1.6rem; }
     .hero .meta { flex-direction: column; gap: 6px; }
     .info-grid { grid-template-columns: repeat(2, 1fr); }
+    .flight-grid { grid-template-columns: 1fr; }
     .bar-grid { grid-template-columns: 1fr; }
   }
 </style>
@@ -262,7 +304,7 @@
   <p class="subtitle">April 10-12, 2026</p>
   <div class="meta">
     <span>6 of us</span>
-    <span>3 days / 2 nights</span>
+    <span>2 nights</span>
     <span>Akersbakken 33</span>
   </div>
 </header>
@@ -279,7 +321,7 @@
     <div class="info-card">
       <div class="label">Budget</div>
       <div class="value">~&pound;100 / person</div>
-      <div class="note">~1,290 NOK each</div>
+      <div class="note">~1,290 NOK for activities+food</div>
     </div>
     <div class="info-card">
       <div class="label">Currency</div>
@@ -289,7 +331,45 @@
     <div class="info-card">
       <div class="label">Transport</div>
       <div class="value"><a href="https://rfrg.page.link/R8C3" target="_blank" rel="noopener" style="color:var(--dark);text-decoration:none;border-bottom:1px dashed var(--blue);">Ruter App</a></div>
-      <div class="note">Single ticket ~42 NOK</div>
+      <div class="note">Buses + trams in Oslo</div>
+    </div>
+  </div>
+
+  <!-- Flights -->
+  <div class="section">
+    <h2 class="section-title">Flights</h2>
+    <div class="flight-grid">
+      <div class="flight-card">
+        <div class="flight-dir">Outbound</div>
+        <div class="flight-route">Stansted &rarr; Oslo Torp</div>
+        <div class="flight-time">12:00 &ndash; 14:55</div>
+        <div class="flight-date">Friday 10 April</div>
+        <div class="flight-ref">RK 32</div>
+      </div>
+      <div class="flight-card">
+        <div class="flight-dir">Return</div>
+        <div class="flight-route">Oslo Torp &rarr; Stansted</div>
+        <div class="flight-time">14:00 &ndash; 15:00</div>
+        <div class="flight-date">Sunday 12 April</div>
+        <div class="flight-ref">RK 33</div>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <strong>Heads up:</strong> Oslo Torp (Sandefjord) is NOT central Oslo. It's ~110km south. The <a href="https://en.torpekspressen.no/" target="_blank" rel="noopener" style="color:var(--red);font-weight:600;">Torpekspressen</a> airport bus takes <strong>~1hr 35min</strong> to Oslo city centre. This eats into our time &mdash; the itinerary below is built around it.
+    </div>
+
+    <div class="transport-box">
+      <div class="tb-title">Torpekspressen Airport Bus</div>
+      <div class="tb-row"><span class="tb-label">Journey</span><span class="tb-val">~1hr 35min each way</span></div>
+      <div class="tb-row"><span class="tb-label">Return ticket (online)</span><span class="tb-val">~279 NOK / ~&pound;22</span></div>
+      <div class="tb-row"><span class="tb-label">Fri bus from Torp</span><span class="tb-val">~15:40 (departs ~45 min after landing)</span></div>
+      <div class="tb-row"><span class="tb-label">Sun bus to Torp</span><span class="tb-val">~10:15 from Oslo Bussterminal</span></div>
+      <div class="tb-row"><span class="tb-label">Book online</span><span class="tb-val"><a href="https://en.torpekspressen.no/" target="_blank" rel="noopener">en.torpekspressen.no</a> (seat guarantee)</span></div>
+    </div>
+
+    <div class="tip-box">
+      <strong>Book the bus now!</strong> Cheaper online &amp; guarantees a seat. Buy return tickets for all 6. Check the exact Sunday departure time for the 14:00 flight on <a href="https://en.torpekspressen.no/timetable/" target="_blank" rel="noopener" style="color:var(--gold);">their timetable</a>.
     </div>
   </div>
 
@@ -304,140 +384,212 @@
     </p>
   </div>
 
+  <!-- Getting Around -->
+  <div class="section">
+    <h2 class="section-title">Getting Around</h2>
+
+    <div class="transport-box" style="margin-bottom:12px;">
+      <div class="tb-title">Torp Airport &rarr; Our Place (Friday arrival)</div>
+      <div class="tb-row"><span class="tb-label">Step 1</span><span class="tb-val"><a href="https://en.torpekspressen.no/" target="_blank" rel="noopener">Torpekspressen</a> bus &rarr; Oslo Bussterminal (~1hr 35min)</span></div>
+      <div class="tb-row"><span class="tb-label">Step 2</span><span class="tb-val">Bus 37 to Telthusbakken stop (10 min, 2 min walk to flat)</span></div>
+      <div class="tb-row"><span class="tb-label">Or just walk</span><span class="tb-val">Oslo Bussterminal &rarr; Akersbakken 33 (~25 min on foot)</span></div>
+      <div class="tb-row"><span class="tb-label">Total</span><span class="tb-val">~2 hrs from landing to flat</span></div>
+    </div>
+
+    <div class="transport-box" style="margin-bottom:12px;">
+      <div class="tb-title">Our Place &rarr; Torp Airport (Sunday departure)</div>
+      <div class="tb-row"><span class="tb-label">Step 1</span><span class="tb-val">Walk or bus 37 to Oslo Bussterminal (~15-25 min)</span></div>
+      <div class="tb-row"><span class="tb-label">Step 2</span><span class="tb-val"><a href="https://en.torpekspressen.no/" target="_blank" rel="noopener">Torpekspressen</a> bus ~10:15 &rarr; Torp (~11:50)</span></div>
+      <div class="tb-row"><span class="tb-label">Leave flat by</span><span class="tb-val" style="color:var(--red);font-weight:700;">09:45 latest</span></div>
+    </div>
+
+    <div class="transport-box" style="margin-bottom:12px;background:var(--white);border:1px solid var(--gray-200);">
+      <div class="tb-title" style="color:var(--dark);">Getting Around Oslo &mdash; <a href="https://ruter.no/en" target="_blank" rel="noopener">Ruter</a></div>
+      <div class="tb-row"><span class="tb-label">Single ticket (zone 1)</span><span class="tb-val">~44 NOK (~&pound;3.50) &mdash; valid 60 min, transfers OK</span></div>
+      <div class="tb-row"><span class="tb-label">24-hour ticket (zone 1)</span><span class="tb-val">~130 NOK (~&pound;10) &mdash; worth it for Saturday</span></div>
+      <div class="tb-row"><span class="tb-label">Buy via</span><span class="tb-val"><a href="https://rfrg.page.link/R8C3" target="_blank" rel="noopener">Ruter App</a> (download before you go)</span></div>
+    </div>
+
+    <details class="day-card" style="margin-bottom:12px;">
+      <summary>
+        <span class="day-badge" style="background:var(--gray-600);">Routes</span>
+        Walking &amp; transit times from our flat
+      </summary>
+      <div class="day-content">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div style="background:var(--gray-50);border-radius:8px;padding:10px 12px;">
+            <div style="font-weight:600;font-size:0.85rem;">Mathallen / Aker River</div>
+            <div style="font-size:0.8rem;color:var(--gray-600);">10 min walk downhill</div>
+          </div>
+          <div style="background:var(--gray-50);border-radius:8px;padding:10px 12px;">
+            <div style="font-weight:600;font-size:0.85rem;">Gr&uuml;nerl&oslash;kka bars</div>
+            <div style="font-size:0.8rem;color:var(--gray-600);">10-15 min walk</div>
+          </div>
+          <div style="background:var(--gray-50);border-radius:8px;padding:10px 12px;">
+            <div style="font-weight:600;font-size:0.85rem;">Oslo Street Food</div>
+            <div style="font-size:0.8rem;color:var(--gray-600);">15 min walk (Torggata 16)</div>
+          </div>
+          <div style="background:var(--gray-50);border-radius:8px;padding:10px 12px;">
+            <div style="font-weight:600;font-size:0.85rem;">St. Hanshaugen Park</div>
+            <div style="font-size:0.8rem;color:var(--gray-600);">2 min walk</div>
+          </div>
+          <div style="background:var(--gray-50);border-radius:8px;padding:10px 12px;">
+            <div style="font-weight:600;font-size:0.85rem;">Gamle Aker Kirke</div>
+            <div style="font-size:0.8rem;color:var(--gray-600);">2 min walk</div>
+          </div>
+          <div style="background:var(--gray-50);border-radius:8px;padding:10px 12px;">
+            <div style="font-weight:600;font-size:0.85rem;">Oslo Bussterminal</div>
+            <div style="font-size:0.8rem;color:var(--gray-600);">25 min walk / bus 37 (10 min)</div>
+          </div>
+          <div style="background:var(--blue-light);border-radius:8px;padding:10px 12px;">
+            <div style="font-weight:600;font-size:0.85rem;color:var(--blue-dark);">Vigeland Sculpture Park</div>
+            <div style="font-size:0.8rem;color:var(--blue-dark);">Tram 12 to Vigelandsparken (~20 min)</div>
+          </div>
+          <div style="background:var(--blue-light);border-radius:8px;padding:10px 12px;">
+            <div style="font-weight:600;font-size:0.85rem;color:var(--blue-dark);">Opera House / Munch</div>
+            <div style="font-size:0.8rem;color:var(--blue-dark);">25 min walk / tram (~15 min)</div>
+          </div>
+          <div style="background:var(--blue-light);border-radius:8px;padding:10px 12px;">
+            <div style="font-weight:600;font-size:0.85rem;color:var(--blue-dark);">Aker Brygge</div>
+            <div style="font-size:0.8rem;color:var(--blue-dark);">25 min walk / tram 12 (~15 min)</div>
+          </div>
+          <div style="background:var(--blue-light);border-radius:8px;padding:10px 12px;">
+            <div style="font-weight:600;font-size:0.85rem;color:var(--blue-dark);">Holmenkollen</div>
+            <div style="font-size:0.8rem;color:var(--blue-dark);">T-bane line 1 (~25 min)</div>
+          </div>
+        </div>
+        <div class="tip-box" style="margin-top:12px;">
+          <strong>Tip:</strong> Grey = walkable from our flat. Blue = need transport. For Saturday, buy a 24-hour Ruter ticket (~130 NOK) if you're doing Vigeland + Opera House + anything else &mdash; it pays for itself after 3 rides.
+        </div>
+      </div>
+    </details>
+  </div>
+
   <!-- Itinerary -->
   <div class="section">
     <h2 class="section-title">Day-by-Day</h2>
 
+    <!-- FRIDAY -->
     <details class="day-card" open>
       <summary>
         <span class="day-badge">Fri</span>
-        April 10 &mdash; Arrive &amp; Explore the Hood
+        April 10 &mdash; Evening Only (~17:30 arrival)
       </summary>
       <div class="day-content">
-        <div class="time-block">
-          <div class="time-label">Afternoon</div>
-          <div class="spot">
-            <a href="https://www.visitoslo.com/en/activities-and-attractions/boroughs/grunerlokka/" target="_blank" rel="noopener" class="spot-name ext">Aker River Walk</a>
-            <span class="tag tag-free">FREE</span>
-            <div class="spot-desc">Walk from our place down through parks along the river to the Vulkan area. Beautiful path, old industrial buildings.</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">14:55 &mdash; Land at Torp</div>
+            <div class="tl-what">Through arrivals, board <a href="https://en.torpekspressen.no/" target="_blank" rel="noopener">Torpekspressen</a> bus (~15:40)</div>
           </div>
-          <div class="spot">
-            <a href="https://mathallenoslo.no/en/" target="_blank" rel="noopener" class="spot-name ext">Mathallen Food Hall</a>
-            <div class="spot-desc">Vulkan 5, ~10 min walk. 30+ food outlets. Browse, taste, soak up the atmosphere. Great spot to get your bearings.</div>
+          <div class="tl-item">
+            <div class="tl-time">~17:15 &mdash; Arrive Oslo Bussterminal</div>
+            <div class="tl-what">Bus/walk to Akersbakken 33 (~15 min). Drop bags, freshen up.</div>
           </div>
-        </div>
-        <div class="time-block">
-          <div class="time-label">Dinner</div>
-          <div class="spot">
-            <a href="https://www.oslo-streetfood.no/en" target="_blank" rel="noopener" class="spot-name ext">Oslo Street Food</a>
-            <span class="tag tag-price">100-150 NOK</span>
-            <div class="spot-desc">Torggata 16. Multi-vendor food hall &mdash; Thai, burgers, tacos, Norwegian waffles. Cheap and buzzy.</div>
+          <div class="tl-item">
+            <div class="tl-time">~18:00 &mdash; Aker River Walk + Mathallen</div>
+            <div class="tl-what">Walk down the <a href="https://www.visitoslo.com/en/activities-and-attractions/boroughs/grunerlokka/" target="_blank" rel="noopener">Aker River</a> to <a href="https://mathallenoslo.no/en/" target="_blank" rel="noopener">Mathallen Food Hall</a> (open til 22:00 Fri). 10 min walk. Browse, eat, get your bearings.</div>
           </div>
-          <div class="spot">
-            <a href="https://www.visitoslo.com/en/product/?tlp=6649463&name=Falafel-Me" target="_blank" rel="noopener" class="spot-name ext">or Falafel Me</a>
-            <span class="tag tag-price">from 59 NOK</span>
-            <div class="spot-desc">Crispy falafel wraps with tahini. Cheapest proper meal in Oslo.</div>
+          <div class="tl-item">
+            <div class="tl-time">~19:30 &mdash; Dinner</div>
+            <div class="tl-what">Eat at Mathallen or walk 10 min to <a href="https://www.oslo-streetfood.no/en" target="_blank" rel="noopener">Oslo Street Food</a> (Torggata 16, 100-150 NOK dishes)</div>
           </div>
-        </div>
-        <div class="time-block">
-          <div class="time-label">Evening &mdash; Bar Crawl</div>
-          <div class="spot">
-            <a href="https://www.schouskjelleren.no/english" target="_blank" rel="noopener" class="spot-name ext">Schouskjelleren</a>
-            <div class="spot-desc">Microbrewery in the old Schous brewery cellar. 60+ beers. Beer hall vibes.</div>
-          </div>
-          <div class="spot">
-            <a href="https://www.blaaoslo.no/" target="_blank" rel="noopener" class="spot-name ext">Bl&aring;</a>
-            <div class="spot-desc">Legendary DJ &amp; live music venue right on the river. Factory building. The one everyone knows.</div>
-          </div>
-          <div class="spot">
-            <a href="https://brygghus.no/" target="_blank" rel="noopener" class="spot-name ext">Gr&uuml;nerl&oslash;kka Brygghus</a>
-            <div class="spot-desc">Craft beer + British pub grub. Good for a late-night feed.</div>
+          <div class="tl-item">
+            <div class="tl-time">~21:00 &mdash; Bar Crawl</div>
+            <div class="tl-what">
+              <a href="https://www.schouskjelleren.no/english" target="_blank" rel="noopener">Schouskjelleren</a> (brewery, 60+ beers)
+              &rarr; <a href="https://www.blaaoslo.no/" target="_blank" rel="noopener">Bl&aring;</a> (DJs, riverside)
+              &rarr; <a href="https://brygghus.no/" target="_blank" rel="noopener">Gr&uuml;nerl&oslash;kka Brygghus</a> (craft beer + pub grub).
+              All walking distance. Bars open til 3am.
+            </div>
           </div>
         </div>
       </div>
     </details>
 
-    <details class="day-card">
+    <!-- SATURDAY -->
+    <details class="day-card" open>
       <summary>
         <span class="day-badge">Sat</span>
-        April 11 &mdash; The Big Day Out
+        April 11 &mdash; THE Big Day (pack it all in)
       </summary>
       <div class="day-content">
-        <div class="time-block">
-          <div class="time-label">Morning</div>
-          <div class="spot">
-            <a href="https://vigeland.museum.no/en/vigelandpark" target="_blank" rel="noopener" class="spot-name ext">Vigeland Sculpture Park</a>
-            <span class="tag tag-free">FREE</span>
-            <div class="spot-desc">200+ sculptures in Frogner Park. The Angry Boy, the Monolith, the Wheel of Life. Always open, always free. Worth the trip.</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">09:00 &mdash; Vigeland Sculpture Park</div>
+            <div class="tl-what"><a href="https://vigeland.museum.no/en/vigelandpark" target="_blank" rel="noopener">200+ sculptures</a> in Frogner Park. The Angry Boy, the Monolith. Free. Always open. Go early before crowds. <span class="tag tag-free">FREE</span></div>
           </div>
-        </div>
-        <div class="time-block">
-          <div class="time-label">Lunch</div>
-          <div class="spot">
-            <a href="https://illegalburgeroslo.no/" target="_blank" rel="noopener" class="spot-name ext">Illegal Burger</a> or <a href="https://www.visitoslo.com/en/product/?tlp=3045403&name=Munchies-Grunerlokka" target="_blank" rel="noopener" class="spot-name ext">Munchies</a>
-            <span class="tag tag-price">~130-160 NOK</span>
-            <div class="spot-desc">Gr&uuml;nerl&oslash;kka burger spots. Solid, affordable, does the job.</div>
+          <div class="tl-item">
+            <div class="tl-time">11:00 &mdash; Brunch / Lunch</div>
+            <div class="tl-what"><a href="https://illegalburgeroslo.no/" target="_blank" rel="noopener">Illegal Burger</a> or <a href="https://www.visitoslo.com/en/product/?tlp=3045403&name=Munchies-Grunerlokka" target="_blank" rel="noopener">Munchies</a> in Gr&uuml;nerl&oslash;kka (~130-160 NOK). Or grab a <a href="https://www.visitoslo.com/en/product/?tlp=6649463&name=Falafel-Me" target="_blank" rel="noopener">falafel</a> (from 59 NOK).</div>
           </div>
-        </div>
-        <div class="time-block">
-          <div class="time-label">Afternoon &mdash; Group Vote</div>
-          <div class="spot">
-            <div class="spot-desc">Pick one from the activities or "If You're Willing" section below. <a href="https://koknorge.no/en/" target="_blank" rel="noopener" style="color:var(--blue);">KOK sauna</a> is the top pick for a group of 6.</div>
+          <div class="tl-item">
+            <div class="tl-time">12:30 &mdash; Group Activity (vote!)</div>
+            <div class="tl-what">Pick one &mdash; see "If You're Willing" section below. Top picks: <a href="https://koknorge.no/en/" target="_blank" rel="noopener">KOK sauna boat</a> (~&pound;21 each), <a href="https://www.escapegames.no/en/" target="_blank" rel="noopener">Escape Room</a> (~&pound;20-25), or <a href="https://madgoats.no/akerselva/" target="_blank" rel="noopener">kayaking</a> (~&pound;77). Book ahead!</div>
           </div>
-        </div>
-        <div class="time-block">
-          <div class="time-label">Late Afternoon</div>
-          <div class="spot">
-            <a href="https://www.operaen.no/en/" target="_blank" rel="noopener" class="spot-name ext">Oslo Opera House</a>
-            <span class="tag tag-free">FREE</span>
-            <div class="spot-desc">Walk on the iconic sloped marble roof. Incredible views over the fjord. Just turn up.</div>
+          <div class="tl-item">
+            <div class="tl-time">15:00 &mdash; Oslo Opera House</div>
+            <div class="tl-what">Walk on the <a href="https://www.operaen.no/en/" target="_blank" rel="noopener">iconic sloped marble roof</a>. Fjord views. Just turn up. <span class="tag tag-free">FREE</span></div>
           </div>
-        </div>
-        <div class="time-block">
-          <div class="time-label">Evening</div>
-          <div class="spot">
-            <a href="https://www.akerbrygge.no/" target="_blank" rel="noopener" class="spot-name ext">Aker Brygge Waterfront</a>
-            <div class="spot-desc">Waterfront bars and restaurants. More upmarket. Nice for a sunset drink.</div>
+          <div class="tl-item">
+            <div class="tl-time">16:00 &mdash; Optional: Munch Museum</div>
+            <div class="tl-what">Right next to the Opera House. See "The Scream". <a href="https://www.munch.no/en/buy-tickets/" target="_blank" rel="noopener">Book tickets</a> (220 NOK / ~&pound;17). Open til 21:00 on Saturdays. Skip if over budget.</div>
           </div>
-          <div class="spot">
-            <span class="spot-desc">or... <a href="https://www.thevilla.no/" target="_blank" rel="noopener" style="color:var(--blue);">The Villa</a> / <a href="https://www.oslo-streetfood.no/en" target="_blank" rel="noopener" style="color:var(--blue);">Oslo Street Food club night</a> &mdash; see nightlife section. Saturday is the big night.</span>
+          <div class="tl-item">
+            <div class="tl-time">18:00 &mdash; Dinner</div>
+            <div class="tl-what"><a href="https://www.oslo-streetfood.no/en" target="_blank" rel="noopener">Oslo Street Food</a> (budget) or <a href="https://www.akerbrygge.no/" target="_blank" rel="noopener">Aker Brygge</a> waterfront (treat). Stock up at a supermarket for pre-drinks (beer ~30-40 NOK vs ~90 at bars).</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">20:00 &mdash; Pre-drinks at the flat</div>
+            <div class="tl-what">Saturday is THE night. Save money, get ready.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">22:30+ &mdash; Night Out</div>
+            <div class="tl-what">
+              <a href="https://www.oslo-streetfood.no/en" target="_blank" rel="noopener">Oslo Street Food</a> turns into a 900-person club from 23:00 (FREE entry), or
+              <a href="https://www.thevilla.no/" target="_blank" rel="noopener">The Villa</a> &mdash; underground house/techno, two floors, ~150 NOK entry, age 23+ (we're in). Both open til 3am.
+            </div>
           </div>
         </div>
       </div>
     </details>
 
-    <details class="day-card">
+    <!-- SUNDAY -->
+    <details class="day-card" open>
       <summary>
         <span class="day-badge">Sun</span>
-        April 12 &mdash; Chill &amp; Depart
+        April 12 &mdash; Quick Morning, Then Bus (leave by ~9:45)
       </summary>
       <div class="day-content">
-        <div class="time-block">
-          <div class="time-label">Morning</div>
-          <div class="spot">
-            <a href="https://maps.google.com/?q=St.+Hanshaugen+Park,+Oslo,+Norway" target="_blank" rel="noopener" class="spot-name ext">St. Hanshaugen Park</a>
-            <span class="tag tag-free">FREE</span>
-            <div class="spot-desc">2 minutes from our place. Hill with great panoramic views over Oslo. Good hangover cure.</div>
-          </div>
+        <div class="warn-box" style="margin-bottom:14px;">
+          <strong>Bus leaves ~10:15.</strong> We need to leave the flat by ~9:45 to walk to Oslo Bussterminal.
         </div>
-        <div class="time-block">
-          <div class="time-label">Brunch</div>
-          <div class="spot">
-            <a href="https://www.smalhans.no/english" target="_blank" rel="noopener" class="spot-name ext">Smalhans</a>
-            <div class="spot-desc">St. Hanshaugen's neighborhood restaurant. Bib Gourmand. Sharing plates &amp; natural wines. Walking distance.</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">08:00 &mdash; Wake up</div>
+            <div class="tl-what">Pack up, check out.</div>
           </div>
-        </div>
-        <div class="time-block">
-          <div class="time-label">If There's Time</div>
-          <div class="spot">
-            <a href="https://www.forsvarsbygg.no/en/festningene/akershus-fortress" target="_blank" rel="noopener" class="spot-name ext">Akershus Fortress</a>
-            <span class="tag tag-free">FREE</span>
-            <div class="spot-desc">Medieval fortress on the waterfront. Free to walk the grounds. Fjord views, old cannons, historic vibes.</div>
+          <div class="tl-item">
+            <div class="tl-time">08:15 &mdash; Quick walk (pick one)</div>
+            <div class="tl-what">
+              <a href="https://maps.google.com/?q=St.+Hanshaugen+Park,+Oslo,+Norway" target="_blank" rel="noopener">St. Hanshaugen Park</a> (2 min, panoramic views, good hangover cure) <span class="tag tag-free">FREE</span><br>
+              or <a href="https://www.visitoslo.com/en/product/?tlp=2978293&name=Old-Aker-Church" target="_blank" rel="noopener">Gamle Aker Kirke</a> (2 min, Oslo's oldest building, 1080 AD) <span class="tag tag-free">FREE</span>
+            </div>
           </div>
-          <div class="spot">
-            <a href="https://www.visitoslo.com/en/product/?tlp=2978293&name=Old-Aker-Church" target="_blank" rel="noopener" class="spot-name ext">Gamle Aker Kirke</a>
-            <span class="tag tag-free">FREE</span>
-            <div class="spot-desc">Oslo's oldest building (1080 AD). Stone church, 2 min walk from our place. Quick but cool.</div>
+          <div class="tl-item">
+            <div class="tl-time">08:45 &mdash; Grab coffee &amp; pastry</div>
+            <div class="tl-what">Local bakery/caf&eacute; near Akersbakken. Quick takeaway.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">09:45 &mdash; Head to Oslo Bussterminal</div>
+            <div class="tl-what">~15 min walk or quick tram. Don't be late.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">~10:15 &mdash; Board Torpekspressen</div>
+            <div class="tl-what">1hr 35min to Torp. <a href="https://en.torpekspressen.no/timetable/" target="_blank" rel="noopener">Confirm exact time on their timetable.</a></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">~11:50 &mdash; Arrive Torp</div>
+            <div class="tl-what">Check in, security, board. Flight at 14:00.</div>
           </div>
         </div>
       </div>
@@ -476,13 +628,6 @@
         </div>
         <span class="price-tag price-free">FREE</span>
       </a>
-      <a href="https://www.forsvarsbygg.no/en/festningene/akershus-fortress" target="_blank" rel="noopener" class="activity-item">
-        <div class="info">
-          <div class="name ext">Akershus Fortress</div>
-          <div class="desc">Medieval fortress. Free grounds. Cannons, fjord views.</div>
-        </div>
-        <span class="price-tag price-free">FREE</span>
-      </a>
       <a href="https://www.visitoslo.com/en/product/?tlp=2978293&name=Old-Aker-Church" target="_blank" rel="noopener" class="activity-item">
         <div class="info">
           <div class="name ext">Gamle Aker Kirke</div>
@@ -514,14 +659,14 @@
       <a href="https://www.munch.no/en/buy-tickets/" target="_blank" rel="noopener" class="activity-item">
         <div class="info">
           <div class="name ext">Munch Museum</div>
-          <div class="desc">See "The Scream" in person. Modern building. Open Wed-Sat til 9pm. Book online.</div>
+          <div class="desc">See "The Scream" in person. Next to the Opera House. Open Sat til 9pm. Book online.</div>
         </div>
         <span class="price-tag price-budget">&pound;17 each</span>
       </a>
       <a href="https://www.visitoslo.com/en/product/?tlp=2981103&name=Island-hopping-in-the-Oslo-Fjord" target="_blank" rel="noopener" class="activity-item">
         <div class="info">
           <div class="name ext">Hoved&oslash;ya Island</div>
-          <div class="desc">Ferry with Ruter ticket. Ruins of a 1000-year-old abbey. Beaches. Great afternoon out.</div>
+          <div class="desc">Ferry with Ruter ticket. 1000-year-old abbey ruins. Beaches. Great afternoon.</div>
         </div>
         <span class="price-tag price-budget">~&pound;3 ferry</span>
       </a>
@@ -532,7 +677,7 @@
   <div class="adventure-section">
     <h2 class="section-title">If You're Willing...</h2>
     <p style="font-size:0.9rem;color:rgba(255,255,255,0.7);margin-bottom:16px;">
-      Over-budget splurges and wild cards. Vote in the group chat.
+      Over-budget splurges and wild cards. Vote in the group chat. Best fit: Saturday afternoon slot.
     </p>
 
     <a href="https://www.kollensvevet.no/" target="_blank" rel="noopener" class="adventure-item">
@@ -545,14 +690,14 @@
     <a href="https://madgoats.no/akerselva/" target="_blank" rel="noopener" class="adventure-item">
       <div class="info">
         <div class="name ext">Urban Kayaking &mdash; Akerselva River</div>
-        <div class="desc">1.5hr paddle through Gr&uuml;nerl&oslash;kka, through a 500m tunnel under the city, out into the Oslofjord. Ends at the Opera House.</div>
+        <div class="desc">1.5hr paddle through Gr&uuml;nerl&oslash;kka, through a 500m tunnel, into the Oslofjord. Ends at Opera House.</div>
       </div>
       <span class="price-tag">~&pound;77</span>
     </a>
     <a href="https://www.escapegames.no/en/" target="_blank" rel="noopener" class="adventure-item">
       <div class="info">
         <div class="name ext">Escape Room &mdash; The Escape Games</div>
-        <div class="desc">Norway's best escape rooms. Teams of 4-7. Puzzles, mysteries, timed. Peder Clauss&oslash;ns gate 4.</div>
+        <div class="desc">Norway's best escape rooms. Teams of 4-7. Puzzles, mysteries, timed.</div>
       </div>
       <span class="price-tag">~&pound;20-25</span>
     </a>
@@ -573,14 +718,14 @@
     <a href="https://www.thevilla.no/" target="_blank" rel="noopener" class="adventure-item">
       <div class="info">
         <div class="name ext">The Villa &mdash; Nightclub</div>
-        <div class="desc">Underground house &amp; techno. Two dance floors. Fri &amp; Sat 11pm-3am. Age limit 23+ (we're in). M&oslash;llergata 23.</div>
+        <div class="desc">Underground house &amp; techno. Two dance floors. Fri &amp; Sat 11pm-3am. Age 23+ (we're in).</div>
       </div>
       <span class="price-tag">~&pound;12 entry</span>
     </a>
     <a href="https://www.oslo-streetfood.no/en" target="_blank" rel="noopener" class="adventure-item">
       <div class="info">
         <div class="name ext">Oslo Street Food &mdash; Club Night</div>
-        <div class="desc">Torggata 16 transforms into a 900-person dance floor every Fri &amp; Sat from 11pm. DJs. Massive.</div>
+        <div class="desc">Torggata 16 transforms into a 900-person dance floor every Fri &amp; Sat from 11pm.</div>
       </div>
       <span class="price-tag free-tag">FREE</span>
     </a>
@@ -634,14 +779,14 @@
       </a>
     </div>
     <div class="tip-box">
-      <strong>Budget tip:</strong> Supermarket beer is ~30-40 NOK (~&pound;2.50-3) vs ~90-100 NOK (~&pound;7-8) at bars. Pre-drinks at the flat will save each of you ~&pound;30+ over the trip. Vinmonopolet (the state-run off-licence) is closed on Sundays &mdash; stock up on Saturday.
+      <strong>Budget tip:</strong> Supermarket beer is ~30-40 NOK (~&pound;2.50-3) vs ~90-100 NOK (~&pound;7-8) at bars. Pre-drinks Saturday will save each of you ~&pound;15-20. Vinmonopolet (state-run off-licence) is closed Sundays &mdash; buy Saturday.
     </div>
   </div>
 
   <!-- Bars & Nightlife -->
   <div class="section">
     <h2 class="section-title">Bars &amp; Nightlife</h2>
-    <p style="font-size:0.9rem;color:var(--gray-600);margin-bottom:14px;">All bars close at 3am. Most are walking distance from our place.</p>
+    <p style="font-size:0.9rem;color:var(--gray-600);margin-bottom:14px;">All bars close at 3am. Most are walking distance from our place. Friday = warm-up. Saturday = the big one.</p>
     <div class="bar-grid">
       <a href="https://www.schouskjelleren.no/english" target="_blank" rel="noopener" class="bar-card">
         <div class="name ext">Schouskjelleren</div>
@@ -665,7 +810,7 @@
       </a>
       <a href="https://www.oslo-streetfood.no/en" target="_blank" rel="noopener" class="bar-card">
         <div class="name ext">Oslo Street Food (Club Night)</div>
-        <div class="desc">Torggata 16. Turns into a 900-person club from 11pm Fri &amp; Sat. Free entry.</div>
+        <div class="desc">Torggata 16. 900-person club from 11pm Fri &amp; Sat. Free entry.</div>
       </a>
       <a href="http://www.mabou.no/" target="_blank" rel="noopener" class="bar-card">
         <div class="name ext">Mabou</div>
@@ -678,9 +823,13 @@
   <div class="section">
     <h2 class="section-title">Useful Links</h2>
     <div class="links-grid">
+      <a href="https://en.torpekspressen.no/" target="_blank" rel="noopener" class="link-card">
+        <div class="link-title">Torpekspressen &mdash; Airport Bus</div>
+        <div class="link-desc">Book return bus tickets NOW</div>
+      </a>
       <a href="https://rfrg.page.link/R8C3" target="_blank" rel="noopener" class="link-card">
         <div class="link-title">Ruter &mdash; Transport App</div>
-        <div class="link-desc">Buy bus/tram/metro tickets</div>
+        <div class="link-desc">Buy bus/tram/metro tickets in Oslo</div>
       </a>
       <a href="https://koknorge.no/en/" target="_blank" rel="noopener" class="link-card">
         <div class="link-title">KOK Sauna &mdash; Book</div>
@@ -713,10 +862,6 @@
       <a href="https://maps.google.com/?q=Akersbakken+33,+0172+Oslo,+Norway" target="_blank" rel="noopener" class="link-card">
         <div class="link-title">Our Place &mdash; Maps</div>
         <div class="link-desc">Akersbakken 33, Oslo 0172</div>
-      </a>
-      <a href="https://www.thevilla.no/" target="_blank" rel="noopener" class="link-card">
-        <div class="link-title">The Villa &mdash; Nightclub</div>
-        <div class="link-desc">Check lineup &amp; events</div>
       </a>
     </div>
   </div>
