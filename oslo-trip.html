@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oslo Trip - April 10-12, 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #2E86AB;
+    --blue-dark: #1B6B8A;
+    --blue-light: #E8F4F8;
+    --white: #FFFFFF;
+    --gray-50: #F8F9FA;
+    --gray-100: #F1F3F5;
+    --gray-200: #E9ECEF;
+    --gray-400: #ADB5BD;
+    --gray-600: #6C757D;
+    --gray-800: #343A40;
+    --dark: #1A1A2E;
+    --green: #2D6A4F;
+    --green-light: #D8F3DC;
+    --orange: #E76F51;
+    --orange-light: #FFF1EC;
+    --purple: #7B2D8E;
+    --purple-light: #F3E8F9;
+    --gold: #B8860B;
+    --gold-light: #FFF8E7;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--dark);
+    background: var(--gray-50);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container { max-width: 800px; margin: 0 auto; padding: 0 16px; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+    color: var(--white);
+    padding: 48px 16px 40px;
+    text-align: center;
+  }
+  .hero h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px; }
+  .hero .subtitle { font-size: 1.1rem; opacity: 0.9; margin-bottom: 20px; }
+  .hero .meta {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;
+    font-size: 0.9rem; opacity: 0.85;
+  }
+  .hero .meta span { display: flex; align-items: center; gap: 4px; }
+
+  /* Info Cards */
+  .info-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px; margin: -24px 0 32px; position: relative; z-index: 1;
+  }
+  .info-card {
+    background: var(--white); border-radius: 12px; padding: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08); text-align: center;
+  }
+  .info-card .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--gray-600); margin-bottom: 4px; }
+  .info-card .value { font-size: 0.95rem; font-weight: 600; color: var(--dark); }
+  .info-card .note { font-size: 0.8rem; color: var(--gray-600); margin-top: 2px; }
+
+  /* Section headers */
+  .section { margin-bottom: 32px; }
+  .section-title {
+    font-size: 1.3rem; font-weight: 700; color: var(--dark);
+    margin-bottom: 16px; padding-bottom: 8px;
+    border-bottom: 2px solid var(--blue-light);
+  }
+
+  /* Day cards */
+  details.day-card {
+    background: var(--white); border-radius: 12px; margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06); overflow: hidden;
+  }
+  details.day-card summary {
+    padding: 16px 20px; cursor: pointer; list-style: none;
+    display: flex; align-items: center; gap: 12px;
+    font-weight: 600; font-size: 1.05rem; color: var(--dark);
+    transition: background 0.2s;
+  }
+  details.day-card summary:hover { background: var(--gray-50); }
+  details.day-card summary::-webkit-details-marker { display: none; }
+  details.day-card summary::before {
+    content: "\25B6"; font-size: 0.7rem; color: var(--blue);
+    transition: transform 0.2s;
+  }
+  details.day-card[open] summary::before { transform: rotate(90deg); }
+  details.day-card summary .day-badge {
+    background: var(--blue); color: var(--white); font-size: 0.7rem;
+    padding: 2px 10px; border-radius: 20px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .day-content { padding: 0 20px 20px; }
+  .day-content .time-block { margin-bottom: 16px; }
+  .day-content .time-label {
+    font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--blue); font-weight: 700; margin-bottom: 6px;
+  }
+  .day-content .spot { margin-bottom: 8px; }
+  .day-content .spot-name {
+    font-weight: 600;
+    color: var(--blue); text-decoration: none;
+    border-bottom: 1px dashed var(--blue);
+    transition: opacity 0.2s;
+  }
+  .day-content .spot-name:hover { opacity: 0.7; }
+  .day-content .spot-desc { font-size: 0.9rem; color: var(--gray-600); }
+  .day-content .tag {
+    display: inline-block; font-size: 0.7rem; font-weight: 600;
+    padding: 1px 8px; border-radius: 10px; margin-left: 6px;
+    vertical-align: middle;
+  }
+  .tag-free { background: var(--green-light); color: var(--green); }
+  .tag-price { background: var(--orange-light); color: var(--orange); }
+
+  /* Activities list */
+  .activity-grid { display: grid; gap: 10px; }
+  a.activity-item {
+    background: var(--white); border-radius: 10px; padding: 14px 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; text-decoration: none; color: var(--dark);
+    transition: box-shadow 0.2s, transform 0.2s;
+    border: 1px solid transparent;
+  }
+  a.activity-item:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); transform: translateY(-1px); border-color: var(--blue-light); }
+  .activity-item .info { flex: 1; }
+  .activity-item .name { font-weight: 600; font-size: 0.95rem; color: var(--blue); }
+  .activity-item .desc { font-size: 0.85rem; color: var(--gray-600); margin-top: 2px; }
+  .activity-item .price-tag {
+    font-size: 0.8rem; font-weight: 700; padding: 4px 12px;
+    border-radius: 20px; white-space: nowrap; flex-shrink: 0;
+  }
+  .price-free { background: var(--green-light); color: var(--green); }
+  .price-budget { background: var(--orange-light); color: var(--orange); }
+  .price-splurge { background: var(--purple-light); color: var(--purple); }
+
+  /* Adventure section */
+  .adventure-section {
+    background: linear-gradient(135deg, #1A1A2E 0%, #16213E 100%);
+    border-radius: 12px; padding: 24px; margin-bottom: 32px;
+    color: var(--white);
+  }
+  .adventure-section .section-title {
+    color: var(--white); border-bottom-color: rgba(255,255,255,0.2);
+  }
+  a.adventure-item {
+    background: rgba(255,255,255,0.08); border-radius: 10px;
+    padding: 14px 16px; margin-bottom: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.06);
+    text-decoration: none; color: var(--white);
+    transition: background 0.2s, transform 0.2s;
+  }
+  a.adventure-item:hover { background: rgba(255,255,255,0.14); transform: translateY(-1px); }
+  .adventure-item .info { flex: 1; }
+  .adventure-item .name { font-weight: 600; font-size: 0.95rem; }
+  .adventure-item .desc { font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-top: 2px; }
+  .adventure-item .price-tag {
+    font-size: 0.8rem; font-weight: 700; padding: 4px 12px;
+    border-radius: 20px; white-space: nowrap; flex-shrink: 0;
+    background: rgba(255,255,255,0.15); color: var(--white);
+  }
+  .adventure-item .price-tag.free-tag {
+    background: var(--green); color: var(--white);
+  }
+
+  /* Food & Drink list */
+  .eat-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  a.eat-item {
+    background: var(--white); border-radius: 10px; padding: 12px 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    text-decoration: none; color: var(--dark);
+    transition: box-shadow 0.2s, transform 0.2s;
+    border: 1px solid transparent;
+  }
+  a.eat-item:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); transform: translateY(-1px); border-color: var(--blue-light); }
+  .eat-item .info { flex: 1; }
+  .eat-item .name { font-weight: 600; font-size: 0.9rem; color: var(--blue); }
+  .eat-item .desc { font-size: 0.8rem; color: var(--gray-600); }
+  .eat-item .price-sm {
+    font-size: 0.8rem; font-weight: 600; color: var(--orange);
+    white-space: nowrap; flex-shrink: 0;
+  }
+
+  /* Nightlife */
+  .bar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  a.bar-card {
+    background: var(--white); border-radius: 10px; padding: 14px 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    text-decoration: none; color: var(--dark); display: block;
+    transition: box-shadow 0.2s, transform 0.2s;
+    border: 1px solid transparent;
+  }
+  a.bar-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); transform: translateY(-1px); border-color: var(--blue-light); }
+  .bar-card .name { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; color: var(--blue); }
+  .bar-card .desc { font-size: 0.85rem; color: var(--gray-600); }
+
+  /* Budget tip */
+  .tip-box {
+    background: var(--gold-light); border-left: 4px solid var(--gold);
+    border-radius: 0 10px 10px 0; padding: 14px 16px; margin: 16px 0;
+    font-size: 0.9rem;
+  }
+  .tip-box strong { color: var(--gold); }
+
+  /* Links section */
+  .links-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;
+  }
+  .link-card {
+    display: block; background: var(--white); border-radius: 10px;
+    padding: 14px 16px; text-decoration: none; color: var(--dark);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    transition: box-shadow 0.2s, transform 0.2s;
+    border: 1px solid var(--gray-200);
+  }
+  .link-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.12); transform: translateY(-1px); }
+  .link-card .link-title { font-weight: 600; font-size: 0.9rem; color: var(--blue); }
+  .link-card .link-desc { font-size: 0.8rem; color: var(--gray-600); margin-top: 2px; }
+
+  /* Map */
+  .map-container {
+    border-radius: 12px; overflow: hidden; margin-bottom: 32px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .map-container iframe { display: block; width: 100%; height: 300px; border: none; }
+
+  /* Footer */
+  .footer {
+    text-align: center; padding: 32px 16px; font-size: 0.8rem; color: var(--gray-400);
+  }
+
+  /* External link icon */
+  .ext::after {
+    content: " \2197"; font-size: 0.75em; opacity: 0.5;
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 1.6rem; }
+    .hero .meta { flex-direction: column; gap: 6px; }
+    .info-grid { grid-template-columns: repeat(2, 1fr); }
+    .bar-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<header class="hero">
+  <h1>Oslo, lads.</h1>
+  <p class="subtitle">April 10-12, 2026</p>
+  <div class="meta">
+    <span>6 of us</span>
+    <span>3 days / 2 nights</span>
+    <span>Akersbakken 33</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- Quick Info -->
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="label">Weather</div>
+      <div class="value">8-10&deg;C</div>
+      <div class="note">Layers + waterproof jacket</div>
+    </div>
+    <div class="info-card">
+      <div class="label">Budget</div>
+      <div class="value">~&pound;100 / person</div>
+      <div class="note">~1,290 NOK each</div>
+    </div>
+    <div class="info-card">
+      <div class="label">Currency</div>
+      <div class="value">NOK</div>
+      <div class="note">Cards accepted everywhere</div>
+    </div>
+    <div class="info-card">
+      <div class="label">Transport</div>
+      <div class="value"><a href="https://rfrg.page.link/R8C3" target="_blank" rel="noopener" style="color:var(--dark);text-decoration:none;border-bottom:1px dashed var(--blue);">Ruter App</a></div>
+      <div class="note">Single ticket ~42 NOK</div>
+    </div>
+  </div>
+
+  <!-- Map -->
+  <div class="section">
+    <h2 class="section-title">Our Base</h2>
+    <div class="map-container">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2000!2d10.7468!3d59.9275!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46416e7be35a34b7%3A0x6f16eb1de9a5c5e0!2sAkersbakken%2033%2C%200172%20Oslo%2C%20Norway!5e0!3m2!1sen!2suk!4v1" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <p style="font-size:0.9rem;color:var(--gray-600);margin-top:-20px;margin-bottom:32px;">
+      St. Hanshaugen / <a href="https://www.visitoslo.com/grunerlokka/" target="_blank" rel="noopener" style="color:var(--blue);">Gr&uuml;nerl&oslash;kka</a> border. 10 min walk to <a href="https://mathallenoslo.no/en/" target="_blank" rel="noopener" style="color:var(--blue);">Mathallen</a>, Aker River, and all the best bars.
+    </p>
+  </div>
+
+  <!-- Itinerary -->
+  <div class="section">
+    <h2 class="section-title">Day-by-Day</h2>
+
+    <details class="day-card" open>
+      <summary>
+        <span class="day-badge">Fri</span>
+        April 10 &mdash; Arrive &amp; Explore the Hood
+      </summary>
+      <div class="day-content">
+        <div class="time-block">
+          <div class="time-label">Afternoon</div>
+          <div class="spot">
+            <a href="https://www.visitoslo.com/en/activities-and-attractions/boroughs/grunerlokka/" target="_blank" rel="noopener" class="spot-name ext">Aker River Walk</a>
+            <span class="tag tag-free">FREE</span>
+            <div class="spot-desc">Walk from our place down through parks along the river to the Vulkan area. Beautiful path, old industrial buildings.</div>
+          </div>
+          <div class="spot">
+            <a href="https://mathallenoslo.no/en/" target="_blank" rel="noopener" class="spot-name ext">Mathallen Food Hall</a>
+            <div class="spot-desc">Vulkan 5, ~10 min walk. 30+ food outlets. Browse, taste, soak up the atmosphere. Great spot to get your bearings.</div>
+          </div>
+        </div>
+        <div class="time-block">
+          <div class="time-label">Dinner</div>
+          <div class="spot">
+            <a href="https://www.oslo-streetfood.no/en" target="_blank" rel="noopener" class="spot-name ext">Oslo Street Food</a>
+            <span class="tag tag-price">100-150 NOK</span>
+            <div class="spot-desc">Torggata 16. Multi-vendor food hall &mdash; Thai, burgers, tacos, Norwegian waffles. Cheap and buzzy.</div>
+          </div>
+          <div class="spot">
+            <a href="https://www.visitoslo.com/en/product/?tlp=6649463&name=Falafel-Me" target="_blank" rel="noopener" class="spot-name ext">or Falafel Me</a>
+            <span class="tag tag-price">from 59 NOK</span>
+            <div class="spot-desc">Crispy falafel wraps with tahini. Cheapest proper meal in Oslo.</div>
+          </div>
+        </div>
+        <div class="time-block">
+          <div class="time-label">Evening &mdash; Bar Crawl</div>
+          <div class="spot">
+            <a href="https://www.schouskjelleren.no/english" target="_blank" rel="noopener" class="spot-name ext">Schouskjelleren</a>
+            <div class="spot-desc">Microbrewery in the old Schous brewery cellar. 60+ beers. Beer hall vibes.</div>
+          </div>
+          <div class="spot">
+            <a href="https://www.blaaoslo.no/" target="_blank" rel="noopener" class="spot-name ext">Bl&aring;</a>
+            <div class="spot-desc">Legendary DJ &amp; live music venue right on the river. Factory building. The one everyone knows.</div>
+          </div>
+          <div class="spot">
+            <a href="https://brygghus.no/" target="_blank" rel="noopener" class="spot-name ext">Gr&uuml;nerl&oslash;kka Brygghus</a>
+            <div class="spot-desc">Craft beer + British pub grub. Good for a late-night feed.</div>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="day-card">
+      <summary>
+        <span class="day-badge">Sat</span>
+        April 11 &mdash; The Big Day Out
+      </summary>
+      <div class="day-content">
+        <div class="time-block">
+          <div class="time-label">Morning</div>
+          <div class="spot">
+            <a href="https://vigeland.museum.no/en/vigelandpark" target="_blank" rel="noopener" class="spot-name ext">Vigeland Sculpture Park</a>
+            <span class="tag tag-free">FREE</span>
+            <div class="spot-desc">200+ sculptures in Frogner Park. The Angry Boy, the Monolith, the Wheel of Life. Always open, always free. Worth the trip.</div>
+          </div>
+        </div>
+        <div class="time-block">
+          <div class="time-label">Lunch</div>
+          <div class="spot">
+            <a href="https://illegalburgeroslo.no/" target="_blank" rel="noopener" class="spot-name ext">Illegal Burger</a> or <a href="https://www.visitoslo.com/en/product/?tlp=3045403&name=Munchies-Grunerlokka" target="_blank" rel="noopener" class="spot-name ext">Munchies</a>
+            <span class="tag tag-price">~130-160 NOK</span>
+            <div class="spot-desc">Gr&uuml;nerl&oslash;kka burger spots. Solid, affordable, does the job.</div>
+          </div>
+        </div>
+        <div class="time-block">
+          <div class="time-label">Afternoon &mdash; Group Vote</div>
+          <div class="spot">
+            <div class="spot-desc">Pick one from the activities or "If You're Willing" section below. <a href="https://koknorge.no/en/" target="_blank" rel="noopener" style="color:var(--blue);">KOK sauna</a> is the top pick for a group of 6.</div>
+          </div>
+        </div>
+        <div class="time-block">
+          <div class="time-label">Late Afternoon</div>
+          <div class="spot">
+            <a href="https://www.operaen.no/en/" target="_blank" rel="noopener" class="spot-name ext">Oslo Opera House</a>
+            <span class="tag tag-free">FREE</span>
+            <div class="spot-desc">Walk on the iconic sloped marble roof. Incredible views over the fjord. Just turn up.</div>
+          </div>
+        </div>
+        <div class="time-block">
+          <div class="time-label">Evening</div>
+          <div class="spot">
+            <a href="https://www.akerbrygge.no/" target="_blank" rel="noopener" class="spot-name ext">Aker Brygge Waterfront</a>
+            <div class="spot-desc">Waterfront bars and restaurants. More upmarket. Nice for a sunset drink.</div>
+          </div>
+          <div class="spot">
+            <span class="spot-desc">or... <a href="https://www.thevilla.no/" target="_blank" rel="noopener" style="color:var(--blue);">The Villa</a> / <a href="https://www.oslo-streetfood.no/en" target="_blank" rel="noopener" style="color:var(--blue);">Oslo Street Food club night</a> &mdash; see nightlife section. Saturday is the big night.</span>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="day-card">
+      <summary>
+        <span class="day-badge">Sun</span>
+        April 12 &mdash; Chill &amp; Depart
+      </summary>
+      <div class="day-content">
+        <div class="time-block">
+          <div class="time-label">Morning</div>
+          <div class="spot">
+            <a href="https://maps.google.com/?q=St.+Hanshaugen+Park,+Oslo,+Norway" target="_blank" rel="noopener" class="spot-name ext">St. Hanshaugen Park</a>
+            <span class="tag tag-free">FREE</span>
+            <div class="spot-desc">2 minutes from our place. Hill with great panoramic views over Oslo. Good hangover cure.</div>
+          </div>
+        </div>
+        <div class="time-block">
+          <div class="time-label">Brunch</div>
+          <div class="spot">
+            <a href="https://www.smalhans.no/english" target="_blank" rel="noopener" class="spot-name ext">Smalhans</a>
+            <div class="spot-desc">St. Hanshaugen's neighborhood restaurant. Bib Gourmand. Sharing plates &amp; natural wines. Walking distance.</div>
+          </div>
+        </div>
+        <div class="time-block">
+          <div class="time-label">If There's Time</div>
+          <div class="spot">
+            <a href="https://www.forsvarsbygg.no/en/festningene/akershus-fortress" target="_blank" rel="noopener" class="spot-name ext">Akershus Fortress</a>
+            <span class="tag tag-free">FREE</span>
+            <div class="spot-desc">Medieval fortress on the waterfront. Free to walk the grounds. Fjord views, old cannons, historic vibes.</div>
+          </div>
+          <div class="spot">
+            <a href="https://www.visitoslo.com/en/product/?tlp=2978293&name=Old-Aker-Church" target="_blank" rel="noopener" class="spot-name ext">Gamle Aker Kirke</a>
+            <span class="tag tag-free">FREE</span>
+            <div class="spot-desc">Oslo's oldest building (1080 AD). Stone church, 2 min walk from our place. Quick but cool.</div>
+          </div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- Free Activities -->
+  <div class="section">
+    <h2 class="section-title">Free Things To Do</h2>
+    <div class="activity-grid">
+      <a href="https://vigeland.museum.no/en/vigelandpark" target="_blank" rel="noopener" class="activity-item">
+        <div class="info">
+          <div class="name ext">Vigeland Sculpture Park</div>
+          <div class="desc">200+ sculptures. The Angry Boy. The Monolith. Always open.</div>
+        </div>
+        <span class="price-tag price-free">FREE</span>
+      </a>
+      <a href="https://www.operaen.no/en/" target="_blank" rel="noopener" class="activity-item">
+        <div class="info">
+          <div class="name ext">Oslo Opera House Roof</div>
+          <div class="desc">Walk up the marble slope. Fjord views from the top.</div>
+        </div>
+        <span class="price-tag price-free">FREE</span>
+      </a>
+      <a href="https://www.visitoslo.com/en/activities-and-attractions/boroughs/grunerlokka/" target="_blank" rel="noopener" class="activity-item">
+        <div class="info">
+          <div class="name ext">Aker River Walk</div>
+          <div class="desc">Runs right past our place. Parks, old factories, waterfalls.</div>
+        </div>
+        <span class="price-tag price-free">FREE</span>
+      </a>
+      <a href="https://maps.google.com/?q=St.+Hanshaugen+Park,+Oslo,+Norway" target="_blank" rel="noopener" class="activity-item">
+        <div class="info">
+          <div class="name ext">St. Hanshaugen Park</div>
+          <div class="desc">2 min walk. Panoramic city views from the hilltop.</div>
+        </div>
+        <span class="price-tag price-free">FREE</span>
+      </a>
+      <a href="https://www.forsvarsbygg.no/en/festningene/akershus-fortress" target="_blank" rel="noopener" class="activity-item">
+        <div class="info">
+          <div class="name ext">Akershus Fortress</div>
+          <div class="desc">Medieval fortress. Free grounds. Cannons, fjord views.</div>
+        </div>
+        <span class="price-tag price-free">FREE</span>
+      </a>
+      <a href="https://www.visitoslo.com/en/product/?tlp=2978293&name=Old-Aker-Church" target="_blank" rel="noopener" class="activity-item">
+        <div class="info">
+          <div class="name ext">Gamle Aker Kirke</div>
+          <div class="desc">Oslo's oldest building (1080 AD). 2 min from our place.</div>
+        </div>
+        <span class="price-tag price-free">FREE</span>
+      </a>
+      <a href="https://www.visitoslo.com/grunerlokka/" target="_blank" rel="noopener" class="activity-item">
+        <div class="info">
+          <div class="name ext">Explore Gr&uuml;nerl&oslash;kka</div>
+          <div class="desc">Vintage shops, street art, caf&eacute;s. Oslo's coolest neighborhood.</div>
+        </div>
+        <span class="price-tag price-free">FREE</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Paid Activities -->
+  <div class="section">
+    <h2 class="section-title">Worth Paying For</h2>
+    <div class="activity-grid">
+      <a href="https://koknorge.no/en/" target="_blank" rel="noopener" class="activity-item">
+        <div class="info">
+          <div class="name ext">KOK Floating Sauna</div>
+          <div class="desc">Private sauna boat for all 6 of us. Cruise the fjord. Ice plunge. 2 hours. Book ahead.</div>
+        </div>
+        <span class="price-tag price-budget">~&pound;21 each</span>
+      </a>
+      <a href="https://www.munch.no/en/buy-tickets/" target="_blank" rel="noopener" class="activity-item">
+        <div class="info">
+          <div class="name ext">Munch Museum</div>
+          <div class="desc">See "The Scream" in person. Modern building. Open Wed-Sat til 9pm. Book online.</div>
+        </div>
+        <span class="price-tag price-budget">&pound;17 each</span>
+      </a>
+      <a href="https://www.visitoslo.com/en/product/?tlp=2981103&name=Island-hopping-in-the-Oslo-Fjord" target="_blank" rel="noopener" class="activity-item">
+        <div class="info">
+          <div class="name ext">Hoved&oslash;ya Island</div>
+          <div class="desc">Ferry with Ruter ticket. Ruins of a 1000-year-old abbey. Beaches. Great afternoon out.</div>
+        </div>
+        <span class="price-tag price-budget">~&pound;3 ferry</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- If You're Willing -->
+  <div class="adventure-section">
+    <h2 class="section-title">If You're Willing...</h2>
+    <p style="font-size:0.9rem;color:rgba(255,255,255,0.7);margin-bottom:16px;">
+      Over-budget splurges and wild cards. Vote in the group chat.
+    </p>
+
+    <a href="https://www.kollensvevet.no/" target="_blank" rel="noopener" class="adventure-item">
+      <div class="info">
+        <div class="name ext">Holmenkollen Zipline</div>
+        <div class="desc">Zipline off the Olympic ski jump. 107m above ground. 361m of rope. Includes ski museum. Bucket list.</div>
+      </div>
+      <span class="price-tag">&pound;64</span>
+    </a>
+    <a href="https://madgoats.no/akerselva/" target="_blank" rel="noopener" class="adventure-item">
+      <div class="info">
+        <div class="name ext">Urban Kayaking &mdash; Akerselva River</div>
+        <div class="desc">1.5hr paddle through Gr&uuml;nerl&oslash;kka, through a 500m tunnel under the city, out into the Oslofjord. Ends at the Opera House.</div>
+      </div>
+      <span class="price-tag">~&pound;77</span>
+    </a>
+    <a href="https://www.escapegames.no/en/" target="_blank" rel="noopener" class="adventure-item">
+      <div class="info">
+        <div class="name ext">Escape Room &mdash; The Escape Games</div>
+        <div class="desc">Norway's best escape rooms. Teams of 4-7. Puzzles, mysteries, timed. Peder Clauss&oslash;ns gate 4.</div>
+      </div>
+      <span class="price-tag">~&pound;20-25</span>
+    </a>
+    <a href="https://www.vrgames.no/en/" target="_blank" rel="noopener" class="adventure-item">
+      <div class="info">
+        <div class="name ext">VR Games Zone</div>
+        <div class="desc">VR escape rooms, multiplayer team games. Norway's first VR experience centre.</div>
+      </div>
+      <span class="price-tag">~&pound;20-30</span>
+    </a>
+    <a href="https://megazone.no/" target="_blank" rel="noopener" class="adventure-item">
+      <div class="info">
+        <div class="name ext">Megazone Laser Tag</div>
+        <div class="desc">Sci-fi arena. Flashing lights, smoke machines, music. Settle some scores.</div>
+      </div>
+      <span class="price-tag">~&pound;15-20</span>
+    </a>
+    <a href="https://www.thevilla.no/" target="_blank" rel="noopener" class="adventure-item">
+      <div class="info">
+        <div class="name ext">The Villa &mdash; Nightclub</div>
+        <div class="desc">Underground house &amp; techno. Two dance floors. Fri &amp; Sat 11pm-3am. Age limit 23+ (we're in). M&oslash;llergata 23.</div>
+      </div>
+      <span class="price-tag">~&pound;12 entry</span>
+    </a>
+    <a href="https://www.oslo-streetfood.no/en" target="_blank" rel="noopener" class="adventure-item">
+      <div class="info">
+        <div class="name ext">Oslo Street Food &mdash; Club Night</div>
+        <div class="desc">Torggata 16 transforms into a 900-person dance floor every Fri &amp; Sat from 11pm. DJs. Massive.</div>
+      </div>
+      <span class="price-tag free-tag">FREE</span>
+    </a>
+  </div>
+
+  <!-- Budget Eats -->
+  <div class="section">
+    <h2 class="section-title">Budget Eats</h2>
+    <div class="eat-grid">
+      <a href="https://www.visitoslo.com/en/product/?tlp=6649463&name=Falafel-Me" target="_blank" rel="noopener" class="eat-item">
+        <div class="info">
+          <div class="name ext">Falafel Me</div>
+          <div class="desc">Falafel wraps with tahini. Cheapest proper meal in Oslo.</div>
+        </div>
+        <div class="price-sm">from 59 NOK / ~&pound;5</div>
+      </a>
+      <a href="https://punjabtandoori.no/" target="_blank" rel="noopener" class="eat-item">
+        <div class="info">
+          <div class="name ext">Punjab Tandoori</div>
+          <div class="desc">Authentic Punjabi curries. Gr&oslash;nland area.</div>
+        </div>
+        <div class="price-sm">from 80 NOK / ~&pound;6</div>
+      </a>
+      <a href="https://www.oslo-streetfood.no/en" target="_blank" rel="noopener" class="eat-item">
+        <div class="info">
+          <div class="name ext">Oslo Street Food</div>
+          <div class="desc">Multi-vendor hall at Torggata 16. Thai, burgers, waffles, everything.</div>
+        </div>
+        <div class="price-sm">100-150 NOK / &pound;8-12</div>
+      </a>
+      <a href="https://mathallenoslo.no/en/" target="_blank" rel="noopener" class="eat-item">
+        <div class="info">
+          <div class="name ext">Mathallen &mdash; Stangeriet</div>
+          <div class="desc">Pulled confit chicken sandwich. Vulkan 5.</div>
+        </div>
+        <div class="price-sm">89 NOK / ~&pound;7</div>
+      </a>
+      <a href="https://illegalburgeroslo.no/" target="_blank" rel="noopener" class="eat-item">
+        <div class="info">
+          <div class="name ext">Illegal Burger / Munchies</div>
+          <div class="desc">Burgers in Gr&uuml;nerl&oslash;kka. Munchies has plant-based options too.</div>
+        </div>
+        <div class="price-sm">~130-160 NOK / &pound;10-12</div>
+      </a>
+      <a href="https://www.visitoslo.com/en/product/?tlp=6407413&name=Focacceria" target="_blank" rel="noopener" class="eat-item">
+        <div class="info">
+          <div class="name ext">Focacceria</div>
+          <div class="desc">Italian focaccia loaded with fresh ingredients. Markveien, Gr&uuml;nerl&oslash;kka.</div>
+        </div>
+        <div class="price-sm">~80-120 NOK / &pound;6-9</div>
+      </a>
+    </div>
+    <div class="tip-box">
+      <strong>Budget tip:</strong> Supermarket beer is ~30-40 NOK (~&pound;2.50-3) vs ~90-100 NOK (~&pound;7-8) at bars. Pre-drinks at the flat will save each of you ~&pound;30+ over the trip. Vinmonopolet (the state-run off-licence) is closed on Sundays &mdash; stock up on Saturday.
+    </div>
+  </div>
+
+  <!-- Bars & Nightlife -->
+  <div class="section">
+    <h2 class="section-title">Bars &amp; Nightlife</h2>
+    <p style="font-size:0.9rem;color:var(--gray-600);margin-bottom:14px;">All bars close at 3am. Most are walking distance from our place.</p>
+    <div class="bar-grid">
+      <a href="https://www.schouskjelleren.no/english" target="_blank" rel="noopener" class="bar-card">
+        <div class="name ext">Schouskjelleren</div>
+        <div class="desc">Microbrewery in old Schous brewery cellar. 60+ beers. Beer hall atmosphere.</div>
+      </a>
+      <a href="https://www.blaaoslo.no/" target="_blank" rel="noopener" class="bar-card">
+        <div class="name ext">Bl&aring;</div>
+        <div class="desc">Legendary riverside venue. DJs, live music, factory building. The one to hit.</div>
+      </a>
+      <a href="https://brygghus.no/" target="_blank" rel="noopener" class="bar-card">
+        <div class="name ext">Gr&uuml;nerl&oslash;kka Brygghus</div>
+        <div class="desc">Craft beer + British pub food. Good for a late-night feed.</div>
+      </a>
+      <a href="https://www.nedrelokka.com/english" target="_blank" rel="noopener" class="bar-card">
+        <div class="name ext">Nedre L&oslash;kka</div>
+        <div class="desc">Cocktail bar in Gr&uuml;nerl&oslash;kka. 1920s New York vibes, quality drinks.</div>
+      </a>
+      <a href="https://www.thevilla.no/" target="_blank" rel="noopener" class="bar-card">
+        <div class="name ext">The Villa</div>
+        <div class="desc">House &amp; techno. Two floors. Fri &amp; Sat 11pm-3am. ~150 NOK entry. Age 23+.</div>
+      </a>
+      <a href="https://www.oslo-streetfood.no/en" target="_blank" rel="noopener" class="bar-card">
+        <div class="name ext">Oslo Street Food (Club Night)</div>
+        <div class="desc">Torggata 16. Turns into a 900-person club from 11pm Fri &amp; Sat. Free entry.</div>
+      </a>
+      <a href="http://www.mabou.no/" target="_blank" rel="noopener" class="bar-card">
+        <div class="name ext">Mabou</div>
+        <div class="desc">Mixed crowd, students to mid-20s. Thu-Sat. Good energy.</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Useful Links -->
+  <div class="section">
+    <h2 class="section-title">Useful Links</h2>
+    <div class="links-grid">
+      <a href="https://rfrg.page.link/R8C3" target="_blank" rel="noopener" class="link-card">
+        <div class="link-title">Ruter &mdash; Transport App</div>
+        <div class="link-desc">Buy bus/tram/metro tickets</div>
+      </a>
+      <a href="https://koknorge.no/en/" target="_blank" rel="noopener" class="link-card">
+        <div class="link-title">KOK Sauna &mdash; Book</div>
+        <div class="link-desc">Book the floating sauna boat</div>
+      </a>
+      <a href="https://www.munch.no/en/buy-tickets/" target="_blank" rel="noopener" class="link-card">
+        <div class="link-title">Munch Museum &mdash; Tickets</div>
+        <div class="link-desc">Pre-book to guarantee entry</div>
+      </a>
+      <a href="https://www.escapegames.no/en/book.html" target="_blank" rel="noopener" class="link-card">
+        <div class="link-title">The Escape Games &mdash; Book</div>
+        <div class="link-desc">Book escape room for 6</div>
+      </a>
+      <a href="https://www.kollensvevet.no/" target="_blank" rel="noopener" class="link-card">
+        <div class="link-title">Holmenkollen Zipline &mdash; Book</div>
+        <div class="link-desc">Zipline off the ski jump</div>
+      </a>
+      <a href="https://madgoats.no/akerselva/" target="_blank" rel="noopener" class="link-card">
+        <div class="link-title">Mad Goats &mdash; Kayaking</div>
+        <div class="link-desc">Book the Akerselva river tour</div>
+      </a>
+      <a href="https://www.songkick.com/metro-areas/31422-norway-oslo" target="_blank" rel="noopener" class="link-card">
+        <div class="link-title">Songkick &mdash; Oslo Concerts</div>
+        <div class="link-desc">Check for gigs on our dates</div>
+      </a>
+      <a href="https://www.visitoslo.com/en/whats-on/" target="_blank" rel="noopener" class="link-card">
+        <div class="link-title">Visit Oslo &mdash; Events</div>
+        <div class="link-desc">Official events calendar</div>
+      </a>
+      <a href="https://maps.google.com/?q=Akersbakken+33,+0172+Oslo,+Norway" target="_blank" rel="noopener" class="link-card">
+        <div class="link-title">Our Place &mdash; Maps</div>
+        <div class="link-desc">Akersbakken 33, Oslo 0172</div>
+      </a>
+      <a href="https://www.thevilla.no/" target="_blank" rel="noopener" class="link-card">
+        <div class="link-title">The Villa &mdash; Nightclub</div>
+        <div class="link-desc">Check lineup &amp; events</div>
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <p>Oslo Trip 2026. Send this file to the group chat.</p>
+</footer>
+
+</body>
+</html>
